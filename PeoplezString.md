@@ -9,7 +9,7 @@ The object contains only 4 members:
 * **data:** A pointer to the first byte of the string content [_string content_]
 * **reservedBytes:** An (uint64_t) integer for the size of the whole reserved memory (in bytes)
 
-The two pointers (_copies_ and _data_) point to different locations inside the same allocated memory block. That reduces the number of calls to _malloc_. Figure 1 shows such a memory block. In most cases there are no spaces around the string content after the first initialization. These spaces normally arise when creating sub strings.
+The two pointers (_copies_ and _data_) point to different locations inside the same allocated memory block. That reduces the number of calls to _malloc_. Figure 1 shows such a memory block. In most cases there are no spaces around the string content after the first initialization. These spaces normally arise when creating sub strings. There are no characters with special meanings (like '\0'). Thus you can fill the string with any arbitrary binary data.
 
 _Figure 1:_
 <table>
@@ -64,6 +64,19 @@ Thus be careful! And always remember to only modify a string if there is no copy
 
 # Methods
 ## Constructors
+### PeoplezString(size_t reservation = 0)
+Creates a unique string with no content and _reservation_ bytes of preallocated space.
+### PeoplezString(char const * str)
+Creates a unique string with a copy of the C-String _str_ as its content.
+### PeoplezString(char const * str, size_t len)
+Creates a unique string with the first _len_ bytes of _str_ as its content. This constructor does **no** boundary checks on _str_. You can copy any arbitrary binary char array using this constructor. Even if it contains '\0' bytes.
+### PeoplezString(std::string const & str)
+Creates a unique string with the same content as _str_.
+### PeoplezString(PeoplezString const & other)
+Copy constructor. Increases the reference counter and make both strings non-unique.
+### PeoplezString(PeoplezString && other)
+Move constructor. The resulting string is unique if and only if the original string _other_ was unique.
+
 ## Operators
 ## Safe methods
 ## Unsafe methods
