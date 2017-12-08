@@ -5,7 +5,7 @@ The post important part of the project hierarchy is as follows:
 * **Services/** - Implementations of specific web services
   * **Http/** - Things you need to build an HTTP server
 * **String/** - Everything about strings
-  * **PeoplezString** - Very efficient string implementation getting rid of the memory management overhead
+  * **[PeoplezString](PeoplezString)** - Very efficient string implementation getting rid of the memory management overhead
   * **PeoplezStringBuilder** - A construct to efficiently combine strings
 * **System/** - Collection of system interactions
   * **Arguments/** - Program argument parser
